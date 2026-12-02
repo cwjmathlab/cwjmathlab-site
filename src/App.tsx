@@ -12,7 +12,8 @@ import { CauSpecialPage } from './pages/CauSpecialPage';
 import { FinalProgramPage } from './pages/FinalProgramPage';
 import { FloatingContact } from './components/FloatingContact';
 import { EventBanner } from './components/EventBanner';
-import { InhaFinalBar, daysToInha } from './components/InhaFinalBar';
+import { daysToInha } from './components/InhaFinalBar';
+import { OpeningBar, daysToOpening } from './components/OpeningBar';
 import { MobileNav } from './components/MobileNav';
 import { schoolMetas } from './data/schools';
 import { lectures } from './data/lectures';
@@ -93,8 +94,8 @@ function App() {
   const navItems = [
     { path: '/', label: 'HOME' },
     { path: '/about', label: 'ABOUT' },
-    { path: '/curriculum', label: 'CURRICULUM' },
-    { path: '/final', label: '인하대 FINAL' },
+    { path: '/curriculum', label: '2027 대개강' },
+    { path: '/final', label: 'FINAL 특강' },
     { path: '/schools', label: '학교별 상세' },
     { path: '/lectures', label: '기출 해설' },
     { path: '/data', label: '2027 DATA' },
@@ -148,7 +149,7 @@ function App() {
         </div>
       </nav>
 
-      {currentPath !== '/final' && <InhaFinalBar onClick={() => navigate('/final')} />}
+      {currentPath !== '/curriculum' && <OpeningBar onClick={() => navigate('/curriculum')} />}
       <EventBanner onClick={navigateToEventSection} />
 
       {/* Main Content Area */}
@@ -156,6 +157,48 @@ function App() {
         {currentPath === '/' && (
           <div className="bg-math-pattern">
             <div className="container animate-fade-in scroll-reveal" style={{ padding: '4rem 1.5rem 0', position: 'relative', zIndex: 10 }}>
+              {/* 2027 예비고3 대개강 (1/10 개강일 지나면 자동 숨김) */}
+              {daysToOpening() >= 0 && (
+              <div style={{
+                maxWidth: '1100px', margin: '0 auto 1.5rem', background: 'var(--primary-deep-forest)', color: '#fff',
+                borderRadius: '16px', padding: '2rem 1.5rem', display: 'flex', gap: '1.5rem', alignItems: 'center', flexWrap: 'wrap',
+                borderLeft: '8px solid var(--accent-gold)', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.25)'
+              }}>
+                <div style={{ flex: '1 1 340px', minWidth: 0 }}>
+                  <div style={{ display: 'inline-block', background: 'var(--accent-red)', fontWeight: 900, padding: '0.25rem 0.8rem', borderRadius: '999px', fontSize: '0.9rem' }}>
+                    2027 예비고3 · 2028학년도 대비 · D-{daysToOpening()}
+                  </div>
+                  <div style={{ fontSize: 'clamp(2rem, 6.5vw, 3.2rem)', fontWeight: 900, lineHeight: 1.1, letterSpacing: '-0.03em', margin: '0.8rem 0 0.6rem', wordBreak: 'keep-all' }}>
+                    수리논술 <span style={{ color: 'var(--accent-gold)' }}>대개강</span>,<br />1월 10일(일).
+                  </div>
+                  <p style={{ margin: '0 0 1rem', lineHeight: 1.7, opacity: 0.9, wordBreak: 'keep-all' }}>
+                    개념 → 원서접수 전 실전모의 → Q.E.D. 실전 → FINAL까지, 고3 1년을 한 번에 설계합니다.
+                  </p>
+                  <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '0.5rem 0.9rem', fontSize: '0.95rem', lineHeight: 1.55, wordBreak: 'keep-all' }}>
+                    <dt style={{ color: 'var(--accent-gold)', fontWeight: 700 }}>코어반</dt>
+                    <dd style={{ margin: 0 }}>1/10(일) 개강 · 매주 일요일 19:00–22:00 · 대수 · 확률과 통계 · 미적분Ⅰ</dd>
+                    <dt style={{ color: 'var(--accent-gold)', fontWeight: 700 }}>플러스반</dt>
+                    <dd style={{ margin: 0 }}>3/7(일) 개강 · 매주 일요일 09:00–12:00 · 미적분Ⅱ · 기하</dd>
+                    <dt style={{ color: 'var(--accent-gold)', fontWeight: 700 }}>수업</dt>
+                    <dd style={{ margin: 0 }}>2시간 개념 수업 + 1시간 테스트 — 배운 내용을 그날 바로 답안으로</dd>
+                    <dt style={{ color: 'var(--accent-gold)', fontWeight: 700 }}>실전</dt>
+                    <dd style={{ margin: 0 }}>원서접수 전 7~8월, 쉬지 않고 실전모의 9회</dd>
+                  </dl>
+                  <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', marginTop: '1.2rem' }}>
+                    <button type="button" onClick={() => navigate('/curriculum')} style={{
+                      flex: '1 1 200px', padding: '0.9rem 1rem', fontWeight: 800, fontSize: '1.05rem', borderRadius: '8px',
+                      border: 'none', cursor: 'pointer', background: 'var(--accent-gold)', color: 'var(--primary-deep-forest)'
+                    }}>연간 계획표 보기 →</button>
+                    <a href="tel:0323219937" style={{
+                      flex: '1 1 160px', textAlign: 'center', padding: '0.9rem 1rem', fontWeight: 800, fontSize: '1.05rem', borderRadius: '8px',
+                      textDecoration: 'none', border: '2px solid var(--accent-gold)', color: '#fff'
+                    }}>수강 문의 032-321-9937</a>
+                  </div>
+                </div>
+                <img src="/curriculum/core-2027.jpg" alt="2027 코어반 연간 계획표" onClick={() => navigate('/curriculum')}
+                  style={{ flex: '0 1 300px', width: '100%', maxWidth: '300px', borderRadius: '12px', cursor: 'pointer', margin: '0 auto', background: '#fff' }} />
+              </div>
+              )}
               {/* 인하대 파이널 집중 홍보 (12/6 시험 후 자동 숨김) */}
               {daysToInha() >= 0 && (
               <div style={{
@@ -211,7 +254,7 @@ function App() {
                     fontWeight: 600,
                     marginBottom: '1.5rem'
                   }}>
-                    인하대 FINAL 모집 중
+                    2027 예비고3 대개강 모집 중
                   </div>
                   <h1 className="home-hero-h1" style={{ fontSize: '3.2rem', color: 'var(--primary-deep-forest)', marginBottom: '1.25rem', fontWeight: 800, lineHeight: 1.2 }}>
                     완벽한 증명의 시작,<br/>답안이 완성되는 수업
