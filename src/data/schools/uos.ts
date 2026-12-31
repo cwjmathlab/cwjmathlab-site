@@ -5,7 +5,7 @@ export const uosData: SchoolData = {
   sections: [
     {
       type: 'hero',
-      title: '2027학년도 서울시립대 자연계 수리논술 핵심 분석',
+      title: '서울시립대 자연계 수리논술 핵심 분석',
       subtitle: '수능 최저 명시적 "없음" — 논술 100%가 유일한 무기, 그러나 단순 경쟁률이 곧 실질 경쟁률',
     },
     {

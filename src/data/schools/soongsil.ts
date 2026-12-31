@@ -8,7 +8,7 @@ export const soongsilData: SchoolData = {
   sections: [
     {
       type: 'hero',
-      title: '2027학년도 숭실대 수리논술 핵심 분석',
+      title: '숭실대 수리논술 핵심 분석',
       subtitle: '실질경쟁률 7.6~16.8:1 · 수능최저 충족률 57.5% · 2027부터 논술 90%로 확대',
     },
     {

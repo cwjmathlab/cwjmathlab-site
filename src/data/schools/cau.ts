@@ -10,7 +10,7 @@ export const cauData: SchoolData = {
   sections: [
     {
       type: 'hero',
-      title: '2027학년도 중앙대 논술전형 핵심 분석',
+      title: '중앙대 논술전형 핵심 분석',
       subtitle: '두 갈래의 기회 — 다빈치 최저 폐지 & 창의형 신설',
     },
     {

@@ -8,7 +8,7 @@ export const sejongData: SchoolData = {
   sections: [
     {
       type: 'hero',
-      title: '2027학년도 세종대 수리논술 핵심 분석',
+      title: '세종대 수리논술 핵심 분석',
       subtitle: '논술 70% + 교과 30% · 경쟁률 3년 연속 하락 · 실질경쟁률 8.44:1 · 응시율·충족률 전부 공개',
     },
     {

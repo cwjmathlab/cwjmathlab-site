@@ -8,7 +8,7 @@ export const kauData: SchoolData = {
   sections: [
     {
       type: 'hero',
-      title: '2027학년도 한국항공대 수리논술 핵심 분석',
+      title: '한국항공대 수리논술 핵심 분석',
       subtitle: '논술 100% · 모집단위별 합격 최저점 공개 · 실질경쟁률 5~9:1 · 3개년 학과별 전수 분석',
     },
     {

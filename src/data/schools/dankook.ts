@@ -8,7 +8,7 @@ export const dankookData: SchoolData = {
   sections: [
     {
       type: 'hero',
-      title: '2027학년도 단국대(죽전) 수리논술 핵심 분석',
+      title: '단국대(죽전) 수리논술 핵심 분석',
       subtitle: '수능최저 없음 · 경쟁률 2년 만에 절반 · 공학계열광역 예비 40번 · 2027 논술 90%로 확대',
     },
     {

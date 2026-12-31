@@ -92,6 +92,12 @@ export const SchoolDetailPage: React.FC<Props> = ({ schoolId, onNavigate }) => {
         ← 학교 목록
       </button>
 
+      <div style={{ background: 'var(--bg-beige)', borderLeft: '6px solid var(--accent-gold)', borderRadius: '8px', padding: '0.9rem 1.2rem', marginBottom: '1.5rem', fontSize: '0.95rem', lineHeight: 1.7, color: 'var(--text-dark)', wordBreak: 'keep-all' }}>
+        아래 내용은 <strong>지난 2027학년도 전형</strong>과 이전 입시결과 기준입니다. 2028학년도 변경 사항은{' '}
+        <button type="button" onClick={() => onNavigate('/2028')} style={{ background: 'none', border: 'none', padding: 0, font: 'inherit', fontWeight: 800, color: 'var(--primary-deep-forest)', textDecoration: 'underline', cursor: 'pointer' }}>2028 DATA</button>
+        에서 확인하세요.
+      </div>
+
       {data.sections.map((section, idx) => {
         switch (section.type) {
           case 'hero':

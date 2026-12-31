@@ -5,7 +5,7 @@ export const koreaData: SchoolData = {
   sections: [
     {
       type: 'hero',
-      title: '2027학년도 고려대 수리논술 핵심 분석',
+      title: '고려대 수리논술 핵심 분석',
       subtitle: '자연계 최고 수준 4합 8 최저 + 논술 100% 일괄합산 + 본교·세종캠 이원 전략',
     },
 

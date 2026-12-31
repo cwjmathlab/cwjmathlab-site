@@ -5,7 +5,7 @@ export const hanyangData: SchoolData = {
   sections: [
     {
       type: 'hero',
-      title: '2027학년도 한양대 자연계 수리논술 핵심 분석',
+      title: '한양대 자연계 수리논술 핵심 분석',
       subtitle: '논술 100% + 수능 최저 1차 관문 + 90분 2문항의 통합 사고력',
     },
     {

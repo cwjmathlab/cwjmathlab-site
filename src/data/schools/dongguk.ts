@@ -5,7 +5,7 @@ export const donggukData: SchoolData = {
   sections: [
     {
       type: 'hero',
-      title: '2027학년도 동국대 자연계 수리논술 핵심 분석',
+      title: '동국대 자연계 수리논술 핵심 분석',
       subtitle: '자연 단일 유형 · 수능 최저 충족률이 만드는 실질경쟁률 3분의 1 · 논술 점수가 당락 결정',
     },
     {

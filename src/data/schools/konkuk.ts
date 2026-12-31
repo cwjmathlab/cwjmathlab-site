@@ -5,7 +5,7 @@ export const konkukData: SchoolData = {
   sections: [
     {
       type: 'hero',
-      title: '2027학년도 건국대 수리논술 핵심 분석',
+      title: '건국대 수리논술 핵심 분석',
       subtitle: '자연계 157명 · 논술 100% · 수능 최저 2합 5의 전략 설계',
     },
     {

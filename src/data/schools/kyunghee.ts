@@ -5,7 +5,7 @@ export const kyungheeData: SchoolData = {
   sections: [
     {
       type: 'hero',
-      title: '2027학년도 경희대 자연계 수리논술 핵심 분석',
+      title: '경희대 자연계 수리논술 핵심 분석',
       subtitle: '자연계(수학 전용)와 의약학계(수학+과학 혼합), 시험도 날짜도 다른 두 트랙을 정확히 알고 지원하라.',
     },
     {

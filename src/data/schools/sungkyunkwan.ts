@@ -5,7 +5,7 @@ export const sungkyunkwanData: SchoolData = {
   sections: [
     {
       type: 'hero',
-      title: '2027학년도 성균관대 논술전형 핵심 분석',
+      title: '성균관대 논술전형 핵심 분석',
       subtitle: '룰의 변화와 합격의 설계도',
     },
     {

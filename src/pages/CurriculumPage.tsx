@@ -10,9 +10,9 @@ export const CurriculumPage: React.FC = () => {
   return (
     <div className="container animate-fade-in" style={{ padding: '3rem 1.5rem' }}>
 
-      {/* 2027 예비고3 대개강 안내 */}
+      {/* 2028학년도 대비 대개강 안내 */}
       <div className="scroll-reveal" style={{ background: 'var(--primary-deep-forest)', color: '#fff', borderRadius: '16px', padding: '2rem 1.5rem', marginBottom: '3rem', textAlign: 'center' }}>
-        <div style={{ display: 'inline-block', background: 'var(--accent-red)', fontWeight: 900, padding: '0.25rem 0.8rem', borderRadius: '999px', fontSize: '0.9rem' }}>2027 예비고3 · 2028학년도 대비</div>
+        <div style={{ display: 'inline-block', background: 'var(--accent-red)', fontWeight: 900, padding: '0.25rem 0.8rem', borderRadius: '999px', fontSize: '0.9rem' }}>예비고3 · 2028학년도 대비</div>
         <h2 style={{ margin: '0.8rem 0 0.4rem', fontSize: 'clamp(2rem, 6vw, 3rem)', fontWeight: 900, letterSpacing: '-0.03em', wordBreak: 'keep-all' }}>
           수리논술 <span style={{ color: 'var(--accent-gold)' }}>대개강</span>
         </h2>
@@ -20,7 +20,7 @@ export const CurriculumPage: React.FC = () => {
           코어반 <strong style={{ color: 'var(--accent-gold)' }}>1/10(일) 19:00</strong> 개강 · 플러스반 <strong style={{ color: 'var(--accent-gold)' }}>3/7(일) 09:00</strong> 개강 — 매주 일요일, 2시간 수업 + 1시간 테스트
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '1rem', marginBottom: '1.4rem' }}>
-          {[{ src: '/curriculum/core-2027.jpg', alt: '2027 코어반 연간 계획표' }, { src: '/curriculum/plus-2027.jpg', alt: '2027 플러스반 연간 계획표' }].map(im => (
+          {[{ src: '/curriculum/core-2028.jpg', alt: '2028학년도 대비 코어반 연간 계획표' }, { src: '/curriculum/plus-2028.jpg', alt: '2028학년도 대비 플러스반 연간 계획표' }].map(im => (
             <a key={im.src} href={im.src} target="_blank" rel="noopener noreferrer" style={{ flex: '0 1 320px', minWidth: 0 }}>
               <img src={im.src} alt={im.alt} loading="lazy" style={{ width: '100%', borderRadius: '12px', display: 'block', background: '#fff' }} />
             </a>
@@ -55,7 +55,7 @@ export const CurriculumPage: React.FC = () => {
         </p>
       </div>
 
-      <h1 className="section-title scroll-reveal">2027 연간 Q.E.D. 로드맵</h1>
+      <h1 className="section-title scroll-reveal">2028학년도 대비 연간 로드맵</h1>
 
       <p className="scroll-reveal" style={{ textAlign: 'center', marginBottom: '1.25rem', color: 'var(--text-muted)' }}>
         수리논술은 핵심 개념을 아는 것에서 끝나지 않습니다.<br/>
@@ -102,7 +102,7 @@ export const CurriculumPage: React.FC = () => {
         ))}
       </div>
 
-      <h1 className="section-title">2027 반 구성 (가안)</h1>
+      <h1 className="section-title">반 구성 (가안)</h1>
       <div style={{ display: 'grid', gap: '1.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', marginBottom: '1rem' }}>
         {nextYearClasses.map((c) => (
           <div key={c.key} style={{ background: 'var(--bg-white)', borderRadius: '12px', border: '1px solid var(--border-color)', borderTop: '4px solid var(--accent-gold)', padding: '1.5rem', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
@@ -114,10 +114,10 @@ export const CurriculumPage: React.FC = () => {
         ))}
       </div>
       <p style={{ textAlign: 'center', marginBottom: '5rem', color: 'var(--text-muted)', fontSize: '0.95rem' }}>
-        미적분Ⅱ · 기하까지 준비하는 학생은 코어반 개념 과정을 마친 뒤 플러스반으로 이어갑니다.
+        미적분Ⅱ · 기하까지 준비하는 학생은 3월부터 코어반 개념 과정(~6/27)과 플러스반을 함께 수강합니다.
       </p>
 
-      <h1 className="section-title">현재 운영 반 및 클리닉</h1>
+      <h1 className="section-title">클리닉</h1>
       <div style={{ marginBottom: '5rem' }}>
         <table className="custom-table" style={{ background: 'var(--bg-white)', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
           <thead>
@@ -139,7 +139,7 @@ export const CurriculumPage: React.FC = () => {
         </table>
       </div>
 
-      <h1 className="section-title">2027 Q.E.D. 진도표 (가안)</h1>
+      <h1 className="section-title">Q.E.D. 진도표 (가안)</h1>
       <p style={{ textAlign: 'center', marginBottom: '1.5rem', color: 'var(--text-muted)' }}>
         반별 주차 강의 주제입니다. 원서접수를 위한 실전모의는 개념 과정이 끝난 다음 주부터 시작됩니다.
       </p>

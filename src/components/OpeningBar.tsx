@@ -1,6 +1,6 @@
 import React from 'react';
 
-/** 2027 예비고3 대개강 — 코어반 개강일(1/10)까지 D-day */
+/** 2028학년도 대비 대개강 — 코어반 개강일(1/10)까지 D-day */
 export function daysToOpening(now = new Date()): number {
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   return Math.round((new Date(2027, 0, 10).getTime() - today) / 86400000);
@@ -19,7 +19,7 @@ export const OpeningBar: React.FC<{ onClick: () => void }> = ({ onClick }) => {
       <span style={{ background: '#fff', color: 'var(--accent-red)', borderRadius: '999px', padding: '0.1rem 0.6rem', fontWeight: 900 }}>
         대개강 {d === 0 ? 'D-DAY' : `D-${d}`}
       </span>
-      <span>2027 예비고3 수리논술 대개강 · 코어반 1/10(일) · 플러스반 3/7(일)</span>
+      <span>예비고3 · 2028학년도 대비 수리논술 · 코어반 1/10(일) · 플러스반 3/7(일)</span>
       <span style={{ textDecoration: 'underline' }}>커리큘럼 보기 →</span>
     </button>
   );

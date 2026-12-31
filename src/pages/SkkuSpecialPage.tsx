@@ -1,18 +1,8 @@
 import React, { useEffect } from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { SkkuSpecialHero } from '../components/skku-special/SkkuSpecialHero';
-import { ExamScopeProofBox } from '../components/skku-special/ExamScopeProofBox';
-import { KeyDatesTimeline } from '../components/skku-special/KeyDatesTimeline';
 import { CompetitionInsight } from '../components/skku-special/CompetitionInsight';
 import { CutHistory } from '../components/skku-special/CutHistory';
 import { AvgScoreByUnit } from '../components/skku-special/AvgScoreByUnit';
-import { SpecialCourseCard } from '../components/skku-special/SpecialCourseCard';
-import { InstructorSection } from '../components/skku-special/InstructorSection';
-import { TeachingApproach } from '../components/skku-special/TeachingApproach';
-import { ReviewsSection } from '../components/skku-special/ReviewsSection';
-import { SessionArchive } from '../components/skku-special/SessionArchive';
-import { FaqSection } from '../components/skku-special/FaqSection';
-import { FinalCta } from '../components/skku-special/FinalCta';
 
 type Props = {
   onNavigate: (path: string) => void;
@@ -25,28 +15,17 @@ export const SkkuSpecialPage: React.FC<Props> = ({ onNavigate }) => {
     window.scrollTo({ top: 0 });
   }, []);
 
-  const scrollToCourse = () => {
-    document.getElementById('course')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
     <div className="animate-fade-in">
-      <SkkuSpecialHero
-        onCtaClick={scrollToCourse}
-        onDetailClick={() => onNavigate('/schools')}
-      />
-      <ExamScopeProofBox />
-      <KeyDatesTimeline onNavigateToSchool={() => onNavigate('/schools/sungkyunkwan')} />
+      <div className="container" style={{ padding: '3rem 1.5rem 0' }}>
+        <button type="button" onClick={() => onNavigate('/schools/sungkyunkwan')} style={{ background: 'none', border: 'none', padding: 0, color: 'var(--primary-forest)', cursor: 'pointer', fontSize: '0.95rem' }}>
+          ← 성균관대 상세
+        </button>
+        <h1 className="section-title" style={{ marginTop: '1.5rem' }}>성균관대 수리논술 합격컷 · 평균점수</h1>
+      </div>
       <CompetitionInsight />
       <AvgScoreByUnit />
       <CutHistory />
-      <section id="course"><SpecialCourseCard /></section>
-      <InstructorSection />
-      <TeachingApproach />
-      <ReviewsSection />
-      <SessionArchive />
-      <FaqSection onNavigate={onNavigate} />
-      <FinalCta />
     </div>
   );
 };

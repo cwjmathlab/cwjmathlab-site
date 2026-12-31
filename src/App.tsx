@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { DataPage } from './pages/DataPage';
 import { AboutPage } from './pages/AboutPage';
 import { CurriculumPage } from './pages/CurriculumPage';
 import { SchoolListPage } from './pages/SchoolListPage';
@@ -8,11 +7,8 @@ import { LecturesPage } from './pages/LecturesPage';
 import { PreviewPage } from './pages/PreviewPage';
 import { SkkuSpecialPage } from './pages/SkkuSpecialPage';
 import { useScrollReveal } from './hooks/useScrollReveal';
-import { CauSpecialPage } from './pages/CauSpecialPage';
-import { FinalProgramPage } from './pages/FinalProgramPage';
 import { FloatingContact } from './components/FloatingContact';
 import { EventBanner } from './components/EventBanner';
-import { daysToInha } from './components/InhaFinalBar';
 import { OpeningBar, daysToOpening } from './components/OpeningBar';
 import { MobileNav } from './components/MobileNav';
 import { schoolMetas } from './data/schools';
@@ -22,8 +18,8 @@ import './index.css';
 
 /** 주소창에서 바로 열 수 있는 화면 목록 (학교 상세는 /schools/:id 로 별도 처리) */
 const KNOWN_PATHS = [
-  '/', '/about', '/curriculum', '/lectures', '/data', '/2028',
-  '/sungkyunkwan-special', '/cau-special', '/final', '/schools',
+  '/', '/about', '/curriculum', '/lectures', '/2028',
+  '/sungkyunkwan-special', '/schools',
 ];
 
 /** 주소창 경로 → 화면 경로. 끝의 슬래시는 떼고, 모르는 주소는 홈으로 보낸다. */
@@ -94,12 +90,10 @@ function App() {
   const navItems = [
     { path: '/', label: 'HOME' },
     { path: '/about', label: 'ABOUT' },
-    { path: '/curriculum', label: '2027 대개강' },
-    { path: '/final', label: 'FINAL 특강' },
+    { path: '/curriculum', label: '2028 대개강' },
     { path: '/schools', label: '학교별 상세' },
     { path: '/lectures', label: '기출 해설' },
-    { path: '/data', label: '2027 DATA' },
-    { path: '/2028', label: '2028 PREVIEW' }
+    { path: '/2028', label: '2028 DATA' }
   ];
 
   return (
@@ -157,7 +151,7 @@ function App() {
         {currentPath === '/' && (
           <div className="bg-math-pattern">
             <div className="container animate-fade-in scroll-reveal" style={{ padding: '4rem 1.5rem 0', position: 'relative', zIndex: 10 }}>
-              {/* 2027 예비고3 대개강 (1/10 개강일 지나면 자동 숨김) */}
+              {/* 2028학년도 대비 대개강 (1/10 개강일 지나면 자동 숨김) */}
               {daysToOpening() >= 0 && (
               <div style={{
                 maxWidth: '1100px', margin: '0 auto 1.5rem', background: 'var(--primary-deep-forest)', color: '#fff',
@@ -166,7 +160,7 @@ function App() {
               }}>
                 <div style={{ flex: '1 1 340px', minWidth: 0 }}>
                   <div style={{ display: 'inline-block', background: 'var(--accent-red)', fontWeight: 900, padding: '0.25rem 0.8rem', borderRadius: '999px', fontSize: '0.9rem' }}>
-                    2027 예비고3 · 2028학년도 대비 · D-{daysToOpening()}
+                    예비고3 · 2028학년도 대비 · D-{daysToOpening()}
                   </div>
                   <div style={{ fontSize: 'clamp(2rem, 6.5vw, 3.2rem)', fontWeight: 900, lineHeight: 1.1, letterSpacing: '-0.03em', margin: '0.8rem 0 0.6rem', wordBreak: 'keep-all' }}>
                     수리논술 <span style={{ color: 'var(--accent-gold)' }}>대개강</span>,<br />1월 10일(일).
@@ -195,43 +189,8 @@ function App() {
                     }}>수강 문의 032-321-9937</a>
                   </div>
                 </div>
-                <img src="/curriculum/core-2027.jpg" alt="2027 코어반 연간 계획표" onClick={() => navigate('/curriculum')}
+                <img src="/curriculum/core-2028.jpg" alt="2028학년도 대비 코어반 연간 계획표" onClick={() => navigate('/curriculum')}
                   style={{ flex: '0 1 300px', width: '100%', maxWidth: '300px', borderRadius: '12px', cursor: 'pointer', margin: '0 auto', background: '#fff' }} />
-              </div>
-              )}
-              {/* 인하대 파이널 집중 홍보 (12/6 시험 후 자동 숨김) */}
-              {daysToInha() >= 0 && (
-              <div style={{
-                maxWidth: '1100px', margin: '0 auto 1.5rem', background: '#0b1220', color: '#fff',
-                borderRadius: '16px', padding: '1.8rem 1.5rem', display: 'flex', gap: '1.5rem', alignItems: 'center', flexWrap: 'wrap',
-                borderLeft: '8px solid var(--accent-red)', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.25)'
-              }}>
-                <div style={{ flex: '1 1 320px', minWidth: 0 }}>
-                  <div style={{ display: 'inline-block', background: 'var(--accent-red)', fontWeight: 900, padding: '0.25rem 0.8rem', borderRadius: '999px', fontSize: '0.9rem' }}>
-                    인하대 논술 12.6(일) · D-{daysToInha()}
-                  </div>
-                  <div style={{ fontSize: 'clamp(1.9rem, 6vw, 3rem)', fontWeight: 900, lineHeight: 1.1, letterSpacing: '-0.03em', margin: '0.8rem 0 0.6rem', wordBreak: 'keep-all' }}>
-                    인하대 파이널,<br /><span style={{ color: 'var(--accent-gold)' }}>학과별 합격 예상</span>까지.
-                  </div>
-                  <p style={{ margin: '0 0 1rem', lineHeight: 1.7, opacity: 0.9, wordBreak: 'keep-all' }}>
-                    실전 그대로 응시한 답안을 채점해 <strong style={{ color: 'var(--accent-gold)' }}>학과별 합격 예상점수</strong>와 <strong style={{ color: 'var(--accent-gold)' }}>내 등수</strong>를 알려드립니다.
-                  </p>
-                  <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '0.45rem 0.9rem', fontSize: '0.95rem', lineHeight: 1.55, wordBreak: 'keep-all' }}>
-                    <dt style={{ color: 'var(--accent-gold)', fontWeight: 700 }}>프리</dt>
-                    <dd style={{ margin: 0 }}>11.23 → 11.27 · 19:00–22:00 · 100분 실전 응시 + 해설</dd>
-                    <dt style={{ color: 'var(--accent-gold)', fontWeight: 700 }}>라스트</dt>
-                    <dd style={{ margin: 0 }}>11.30 → 12.05 · 16:00–20:00 · 실전모의논술 + 수업, 총 6회</dd>
-                    <dt style={{ color: 'var(--accent-gold)', fontWeight: 700 }}>실적</dt>
-                    <dd style={{ margin: 0 }}>수능 수학 4등급 → 인하대 컴퓨터공학과 합격</dd>
-                  </dl>
-                  <button type="button" onClick={() => navigate('/final')} style={{
-                    display: 'block', width: '100%', marginTop: '1.2rem', padding: '0.9rem 1rem', fontWeight: 800, fontSize: '1.05rem', borderRadius: '8px',
-                    border: 'none', cursor: 'pointer', background: 'var(--accent-red)', color: '#fff'
-                  }}>인하대 파이널 자세히 보기 →</button>
-                </div>
-                <video src="/final/inha-final.mp4" poster="/final/inha-final-poster.jpg" controls playsInline preload="none"
-                  aria-label="인하대 파이널 안내 영상"
-                  style={{ flex: '0 1 320px', width: '100%', maxWidth: '320px', aspectRatio: '9 / 16', borderRadius: '12px', background: '#000', margin: '0 auto' }} />
               </div>
               )}
               <div className="home-hero" style={{
@@ -254,7 +213,7 @@ function App() {
                     fontWeight: 600,
                     marginBottom: '1.5rem'
                   }}>
-                    2027 예비고3 대개강 모집 중
+                    2028학년도 대비 대개강 모집 중
                   </div>
                   <h1 className="home-hero-h1" style={{ fontSize: '3.2rem', color: 'var(--primary-deep-forest)', marginBottom: '1.25rem', fontWeight: 800, lineHeight: 1.2 }}>
                     완벽한 증명의 시작,<br/>답안이 완성되는 수업
@@ -299,38 +258,6 @@ function App() {
                       }}
                     >
                       Q.E.D. 커리큘럼
-                    </button>
-                    <button
-                      onClick={() => navigate('/final')}
-                      style={{
-                        padding: '1rem 2.5rem',
-                        fontSize: '1.15rem',
-                        fontWeight: 600,
-                        backgroundColor: 'var(--accent-gold)',
-                        color: 'var(--primary-deep-forest)',
-                        border: 'none',
-                        borderRadius: '8px',
-                        cursor: 'pointer',
-                        boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
-                      }}
-                    >
-                      ★ 수능 후 FINAL 시간표
-                    </button>
-                    <button
-                      onClick={() => navigate('/about')}
-                      style={{
-                        padding: '1rem 2.5rem',
-                        fontSize: '1.15rem',
-                        fontWeight: 600,
-                        backgroundColor: 'var(--bg-white)',
-                        color: 'var(--primary-deep-forest)',
-                        border: '2px solid var(--accent-gold)',
-                        borderRadius: '8px',
-                        cursor: 'pointer',
-                        boxShadow: '0 4px 6px rgba(0,0,0,0.05)'
-                      }}
-                    >
-                      🆕 고2 연고서성한대비반 진행 중
                     </button>
                   </div>
                 </div>
@@ -421,16 +348,13 @@ function App() {
           </div>
         )}
         
-        {currentPath === '/about' && <AboutPage onNavigate={navigate} />}
+        {currentPath === '/about' && <AboutPage />}
 
         {currentPath === '/curriculum' && <CurriculumPage />}
 
         {currentPath === '/lectures' && <LecturesPage />}
-        {currentPath === '/data' && <DataPage onNavigate={navigate} />}
         {currentPath === '/2028' && <PreviewPage />}
         {currentPath === '/sungkyunkwan-special' && <SkkuSpecialPage onNavigate={navigate} />}
-        {currentPath === '/cau-special' && <CauSpecialPage />}
-        {currentPath === '/final' && <FinalProgramPage onNavigate={navigate} />}
         {currentPath === '/schools' && <SchoolListPage onNavigate={navigate} />}
         {currentPath.startsWith('/schools/') && (
           <SchoolDetailPage

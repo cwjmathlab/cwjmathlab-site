@@ -79,7 +79,7 @@ export const PreviewPage: React.FC = () => {
             marginBottom: '0.75rem'
           }}
         >
-          FOR 고1 · 고2
+          FOR 예비고3
         </span>
         <h1
           style={{
